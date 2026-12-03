@@ -181,7 +181,7 @@ const Layout = () => {
                     <ListItemIcon sx={{ color: 'white', minWidth: 40 }}>
                       <Receipt />
                     </ListItemIcon>
-                    <ListItemText primary="Tipout Ops Pipeline" />
+                    <ListItemText primary="POS Data Warehouse" />
                   </ListItemButton>
                   <ListItemButton
                     sx={{ pl: 4 }}

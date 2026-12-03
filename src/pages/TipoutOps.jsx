@@ -152,10 +152,10 @@ const TipoutOps = () => {
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2, flexWrap: "wrap" }}>
           <Typography variant="h3" sx={{ color: t.slate }}>
-            tipout-ops
+            Aloha POS Data Warehouse <span style={{ fontSize: "0.6em", color: "#7f8c8d" }}>(tipout-ops)</span>
           </Typography>
           <Chip
-            label="Ingestion nightly in production · tip-out calc in progress"
+            label="Nightly in production"
             size="small"
             sx={{ bgcolor: "#16a34a", color: "white", fontWeight: 600 }}
           />
@@ -171,15 +171,18 @@ const TipoutOps = () => {
           restaurant's real tip-out formula is, and validating pipeline output against real data.
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, mb: 2 }}>
-          Replaces a manager's hand-transcribed Excel tip-out workbook with data pulled directly
-          from Aloha POS. Today, sales and tip figures are transcribed by hand from POS printouts
-          into a 14-tab workbook whose formulas compute each server/bartender's tip-out — this
-          pipeline automates the POS-data-in side of that process, feeding the same downstream
-          Postgres table (<code>employee_tips</code>) an existing R import script already writes to.
+          A full warehouse of the restaurant group's Aloha POS data: every one of the 79 Aloha
+          tables lands nightly in PostgreSQL through dlt, with SCD2 history and 87 dbt
+          staging/intermediate models on top. It started as an idea to replace a manager's
+          hand-transcribed Excel tip-out workbook, and grew into the group's POS system of record:
+          it now feeds wine and liquor sales variance, the analytics assistant, BevSpot sales
+          checks and the Fintech invoice data in the wine platform. Tip-out (replacing the 14-tab
+          workbook that feeds <code>employee_tips</code>) is one planned downstream use, waiting on
+          business-rule documentation.
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, mb: 2 }}>
-          Two restaurants (Harborview Grille live, Ironstone next) with genuinely divergent tip-out
-          rules — not a shared formula set. Runs across two machines: a poller on the restaurant's
+          Two restaurants (Harborview Grille live, Ironstone staged for go-live), each with its own
+          POS install and divergent business rules. Runs across two machines: a poller on the restaurant's
           own POS computer, and a cloud-scheduled loader → dbt → archiver chain that only touches
           S3 and Postgres.
         </Typography>
