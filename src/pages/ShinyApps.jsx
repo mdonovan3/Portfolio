@@ -45,7 +45,7 @@ const ShinyApps = () => {
     <Container maxWidth="lg">
       {/* Header */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h3" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h3" gutterBottom sx={{ color: "#2b2f34" }}>
           R Shiny Dashboards
         </Typography>
         <Typography variant="body1" color="text.secondary">
@@ -104,7 +104,7 @@ const ShinyApps = () => {
                 <Box>
                   <Typography
                     variant="h6"
-                    sx={{ fontWeight: 700, color: "#2c3e50", mb: 1 }}
+                    sx={{ fontWeight: 700, color: "#2b2f34", mb: 1 }}
                   >
                     {app.title}
                   </Typography>
@@ -137,11 +137,11 @@ const ShinyApps = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     sx={{
-                      color: "#2c3e50",
-                      borderColor: "#2c3e50",
+                      color: "#2b2f34",
+                      borderColor: "#2b2f34",
                       "&:hover": {
                         backgroundColor: "rgba(44,62,80,0.06)",
-                        borderColor: "#2c3e50",
+                        borderColor: "#2b2f34",
                       },
                     }}
                   >

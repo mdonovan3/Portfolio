@@ -12,7 +12,7 @@ import {
   Tooltip, Legend, ResponsiveContainer, Cell, ReferenceLine,
 } from "recharts";
 
-const NAVY = "#2c3e50", SILVER = "#95a5a6", GREEN = "#27ae60", RED = "#e74c3c", BLUE = "#2980b9";
+const NAVY = "#2b2f34", SILVER = "#95a5a6", GREEN = "#27ae60", RED = "#e74c3c", BLUE = "#2980b9";
 const fmt = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 const pct = (n) => `${(n * 100).toFixed(1)}%`;
 

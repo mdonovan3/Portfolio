@@ -262,7 +262,7 @@ const StackDiagram = ({ stack, accentColor }) => (
                 size="small"
                 sx={{
                   backgroundColor: `${accentColor}18`,
-                  color: "#2c3e50",
+                  color: "#2b2f34",
                   fontSize: "0.7rem",
                   border: `1px solid ${accentColor}33`,
                   height: 22,
@@ -338,7 +338,7 @@ const TimelineCard = ({ era, index }) => {
           >
             {era.era}
           </Typography>
-          <Typography variant="h6" sx={{ color: "#2c3e50", fontWeight: 500, mb: 0.75, fontSize: "1.05rem" }}>
+          <Typography variant="h6" sx={{ color: "#2b2f34", fontWeight: 500, mb: 0.75, fontSize: "1.05rem" }}>
             {era.label}
           </Typography>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
@@ -389,7 +389,7 @@ const TimelineCard = ({ era, index }) => {
                   borderRadius: "0 4px 4px 0",
                 }}
               >
-                <Typography variant="caption" sx={{ color: "#2c3e50", fontWeight: 700 }}>Outcome: </Typography>
+                <Typography variant="caption" sx={{ color: "#2b2f34", fontWeight: 700 }}>Outcome: </Typography>
                 <Typography variant="caption" color="text.secondary">{era.outcome}</Typography>
               </Box>
             </Grid>
@@ -419,7 +419,7 @@ const InventoryInfrastructure = () => {
 
       {/* Header */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h3" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h3" gutterBottom sx={{ color: "#2b2f34" }}>
           Wine Inventory Management System
         </Typography>
         <Typography variant="body1" color="text.secondary" paragraph>
@@ -431,14 +431,14 @@ const InventoryInfrastructure = () => {
         </Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
           {["PostgreSQL", "R", "Java", "Node.js", "AWS RDS", "Shiny", "JavaFX", "iOS", "Perl"].map((t) => (
-            <Chip key={t} label={t} size="small" sx={{ backgroundColor: "#2c3e50", color: "white", fontSize: "0.72rem" }} />
+            <Chip key={t} label={t} size="small" sx={{ backgroundColor: "#2b2f34", color: "white", fontSize: "0.72rem" }} />
           ))}
         </Box>
       </Paper>
 
       {/* Timeline */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           Evolution
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -451,7 +451,7 @@ const InventoryInfrastructure = () => {
 
       {/* Current Architecture */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           Current Architecture
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -514,7 +514,7 @@ const InventoryInfrastructure = () => {
 
       {/* Full Stack Summary */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           Full Stack Summary
         </Typography>
         <Grid container spacing={3} sx={{ mt: 0.5 }}>
@@ -530,7 +530,7 @@ const InventoryInfrastructure = () => {
                   display: "block",
                   mb: 1,
                   pb: 0.5,
-                  borderBottom: "2px solid #2c3e50",
+                  borderBottom: "2px solid #2b2f34",
                 }}
               >
                 {group.label}
@@ -547,7 +547,7 @@ const InventoryInfrastructure = () => {
 
       {/* Related Code */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           Related Code
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
@@ -572,7 +572,7 @@ const InventoryInfrastructure = () => {
                   color: "inherit",
                   transition: "border-color 0.15s, background-color 0.15s",
                   "&:hover": {
-                    borderColor: "#2c3e50",
+                    borderColor: "#2b2f34",
                     backgroundColor: "rgba(44,62,80,0.025)",
                   },
                 }}
@@ -580,9 +580,9 @@ const InventoryInfrastructure = () => {
                 <Chip
                   label={link.tag}
                   size="small"
-                  sx={{ backgroundColor: "#2c3e50", color: "white", fontSize: "0.65rem", height: 20, flexShrink: 0 }}
+                  sx={{ backgroundColor: "#2b2f34", color: "white", fontSize: "0.65rem", height: 20, flexShrink: 0 }}
                 />
-                <Typography variant="body2" sx={{ color: "#2c3e50", lineHeight: 1.4 }}>
+                <Typography variant="body2" sx={{ color: "#2b2f34", lineHeight: 1.4 }}>
                   {link.label}
                 </Typography>
               </Box>

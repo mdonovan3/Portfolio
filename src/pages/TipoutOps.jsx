@@ -12,7 +12,7 @@ import {
 import { ArrowDownward, ArrowForward, CheckCircle, Construction, Schedule, Star } from "@mui/icons-material";
 
 const t = {
-  slate: "#2c3e50",
+  slate: "#2b2f34",
   grey: "#7f8c8d",
   greyLight: "#ecf0f1",
   python: "#3572A5",

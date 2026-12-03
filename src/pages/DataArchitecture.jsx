@@ -9,7 +9,7 @@ import {
 import { ArrowDownward, Star } from "@mui/icons-material";
 
 const theme = {
-  slate: "#2c3e50",
+  slate: "#2b2f34",
   slateLight: "#34495e",
   teal: "#1abc9c",
   blue: "#2980b9",

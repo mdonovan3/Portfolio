@@ -25,7 +25,7 @@ const GistsNode = () => {
   return (
     <Container maxWidth="lg">
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h3" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h3" gutterBottom sx={{ color: "#2b2f34" }}>
           Node.js Code Snippets
         </Typography>
         <Typography variant="body1" color="text.secondary">
@@ -49,7 +49,7 @@ const GistsNode = () => {
                 <Code sx={{ mr: 2, color: "#7f8c8d", flexShrink: 0, alignSelf: "flex-start", mt: 0.25 }} />
                 <ListItemText
                   primary={
-                    <Typography variant="body1" sx={{ fontWeight: 500, color: "#2c3e50" }}>
+                    <Typography variant="body1" sx={{ fontWeight: 500, color: "#2b2f34" }}>
                       {gist.title}
                     </Typography>
                   }

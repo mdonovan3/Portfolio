@@ -13,7 +13,7 @@ import CheckCircleIcon  from "@mui/icons-material/CheckCircle";
 import WarningIcon      from "@mui/icons-material/Warning";
 import SkipNextIcon     from "@mui/icons-material/SkipNext";
 
-const NAVY = "#2c3e50", SILVER = "#95a5a6", GREEN = "#27ae60", RED = "#e74c3c", BLUE = "#2980b9";
+const NAVY = "#2b2f34", SILVER = "#95a5a6", GREEN = "#27ae60", RED = "#e74c3c", BLUE = "#2980b9";
 
 const importLog = [
   { date:"2024-12-16", location:"Harborview Grille", records:148, status:"imported",  db:"hvg_wine"   },

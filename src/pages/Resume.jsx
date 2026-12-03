@@ -161,7 +161,7 @@ const Resume = () => {
   return (
     <Container maxWidth="lg">
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h3" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h3" gutterBottom sx={{ color: "#2b2f34" }}>
           Resume
         </Typography>
         <Typography variant="h5" color="text.secondary" gutterBottom>
@@ -178,17 +178,17 @@ const Resume = () => {
       {/* Education */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-          <School sx={{ mr: 2, color: "#2c3e50" }} />
-          <Typography variant="h4" sx={{ color: "#2c3e50" }}>
+          <School sx={{ mr: 2, color: "#2b2f34" }} />
+          <Typography variant="h4" sx={{ color: "#2b2f34" }}>
             Education
           </Typography>
         </Box>
 
         {/* Formal Education */}
-        <Typography variant="overline" sx={{ color: "#2c3e50", fontWeight: 700, letterSpacing: "0.1em", display: "block", mb: 1.5 }}>
+        <Typography variant="overline" sx={{ color: "#2b2f34", fontWeight: 700, letterSpacing: "0.1em", display: "block", mb: 1.5 }}>
           Formal Education
         </Typography>
-        <Typography variant="h6" sx={{ fontWeight: 800, color: "#2c3e50", lineHeight: 1.3 }}>
+        <Typography variant="h6" sx={{ fontWeight: 800, color: "#2b2f34", lineHeight: 1.3 }}>
           Bachelor of Science in Computer Science
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 1.5 }}>
@@ -283,7 +283,7 @@ const Resume = () => {
                           ? <ExpandLess sx={{ fontSize: 16, color: "#7f8c8d", mt: 0.3, flexShrink: 0 }} />
                           : <ExpandMore sx={{ fontSize: 16, color: "#7f8c8d", mt: 0.3, flexShrink: 0 }} />}
                         <Box>
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: "#2c3e50", lineHeight: 1.4 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b2f34", lineHeight: 1.4 }}>
                             {prog.name}
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
@@ -311,7 +311,7 @@ const Resume = () => {
                     </>
                   ) : (
                     <Box sx={{ pl: 2.5 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#2c3e50", lineHeight: 1.4 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b2f34", lineHeight: 1.4 }}>
                         {prog.name}
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
@@ -332,8 +332,8 @@ const Resume = () => {
       {/* Professional Experience */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-          <Work sx={{ mr: 2, color: "#2c3e50" }} />
-          <Typography variant="h4" sx={{ color: "#2c3e50" }}>
+          <Work sx={{ mr: 2, color: "#2b2f34" }} />
+          <Typography variant="h4" sx={{ color: "#2b2f34" }}>
             Professional Experience
           </Typography>
         </Box>
@@ -374,7 +374,7 @@ const Resume = () => {
               key={t}
               label={t}
               size="small"
-              sx={{ backgroundColor: "#2c3e50", color: "white", fontSize: "0.72rem" }}
+              sx={{ backgroundColor: "#2b2f34", color: "white", fontSize: "0.72rem" }}
             />
           ))}
         </Box>
@@ -383,8 +383,8 @@ const Resume = () => {
       {/* Technical Skills */}
       <Paper elevation={2} sx={{ p: 4 }}>
         <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-          <Code sx={{ mr: 2, color: "#2c3e50" }} />
-          <Typography variant="h4" sx={{ color: "#2c3e50" }}>
+          <Code sx={{ mr: 2, color: "#2b2f34" }} />
+          <Typography variant="h4" sx={{ color: "#2b2f34" }}>
             Technical Skills
           </Typography>
         </Box>
@@ -402,7 +402,7 @@ const Resume = () => {
                   display: "block",
                   mb: 1,
                   pb: 0.5,
-                  borderBottom: "2px solid #2c3e50",
+                  borderBottom: "2px solid #2b2f34",
                 }}
               >
                 {group.label}

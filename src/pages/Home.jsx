@@ -25,17 +25,17 @@ import {
 } from "@mui/icons-material";
 
 const highlights = [
-  { icon: <Storage sx={{ color: "#2c3e50" }} />, label: "Database design & ETL", detail: "PostgreSQL schema, stored functions, multi-tenant AWS RDS, automated R pipelines, dbt (staging views, mart tables, lineage, tests)" },
-  { icon: <BarChart sx={{ color: "#2c3e50" }} />, label: "Analytics & dashboards", detail: "R Shiny apps, DuckDB, multi-source joins (Aloha POS, OpenTable, R365)" },
-  { icon: <AccountTree sx={{ color: "#2c3e50" }} />, label: "API & backend", detail: "Node.js / Express REST APIs, OData integration, fintech CSV pipelines" },
-  { icon: <Layers sx={{ color: "#2c3e50" }} />, label: "Data wrangling & integration", detail: "Real-world messy sources: binary POS formats (DBF), paginated OData APIs, fintech CSVs, Excel files, fixed-width text files, web scraping, PDF extraction, manual entry — identity resolution, encoding issues, format normalization, gap handling, idempotent loads" },
+  { icon: <Storage sx={{ color: "#2b2f34" }} />, label: "Database design & ETL", detail: "PostgreSQL schema, stored functions, multi-tenant AWS RDS, automated R pipelines, dbt (staging views, mart tables, lineage, tests)" },
+  { icon: <BarChart sx={{ color: "#2b2f34" }} />, label: "Analytics & dashboards", detail: "R Shiny apps, DuckDB, multi-source joins (Aloha POS, OpenTable, R365)" },
+  { icon: <AccountTree sx={{ color: "#2b2f34" }} />, label: "API & backend", detail: "Node.js / Express REST APIs, OData integration, fintech CSV pipelines" },
+  { icon: <Layers sx={{ color: "#2b2f34" }} />, label: "Data wrangling & integration", detail: "Real-world messy sources: binary POS formats (DBF), paginated OData APIs, fintech CSVs, Excel files, fixed-width text files, web scraping, PDF extraction, manual entry — identity resolution, encoding issues, format normalization, gap handling, idempotent loads" },
 ];
 
 const Home = () => {
   return (
     <Container maxWidth="lg">
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h2" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h2" gutterBottom sx={{ color: "#2b2f34" }}>
           Martin Donovan
         </Typography>
         <Typography variant="h5" color="text.secondary" gutterBottom>
@@ -46,20 +46,20 @@ const Home = () => {
           <IconButton
             href="https://github.com/mdonovan3"
             target="_blank"
-            sx={{ color: "#2c3e50" }}
+            sx={{ color: "#2b2f34" }}
           >
             <GitHub fontSize="large" />
           </IconButton>
           <IconButton
             href="https://www.linkedin.com/in/martin-donovan-9698735/"
             target="_blank"
-            sx={{ color: "#2c3e50" }}
+            sx={{ color: "#2b2f34" }}
           >
             <LinkedIn fontSize="large" />
           </IconButton>
           <IconButton
             href="mailto:martindonovan3@gmail.com"
-            sx={{ color: "#2c3e50" }}
+            sx={{ color: "#2b2f34" }}
           >
             <Email fontSize="large" />
           </IconButton>
@@ -102,7 +102,7 @@ const Home = () => {
 
       {/* What I build — quick visual summary */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h5" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h5" gutterBottom sx={{ color: "#2b2f34" }}>
           What I Build
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -113,7 +113,7 @@ const Home = () => {
             <Box key={h.label} sx={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
               {h.icon}
               <Box>
-                <Typography variant="body2" fontWeight={600} sx={{ color: "#2c3e50" }}>{h.label}</Typography>
+                <Typography variant="body2" fontWeight={600} sx={{ color: "#2b2f34" }}>{h.label}</Typography>
                 <Typography variant="body2" color="text.secondary">{h.detail}</Typography>
               </Box>
             </Box>
@@ -131,7 +131,7 @@ const Home = () => {
       </Paper>
 
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           About Me
         </Typography>
         <Typography variant="body1" paragraph>
@@ -168,7 +168,7 @@ const Home = () => {
 
 
       <Paper elevation={2} sx={{ p: 4 }}>
-        <Typography variant="h4" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h4" gutterBottom sx={{ color: "#2b2f34" }}>
           Interests
         </Typography>
         <Typography variant="body1" paragraph>

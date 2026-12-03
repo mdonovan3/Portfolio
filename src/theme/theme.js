@@ -4,9 +4,9 @@ const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#2c3e50',
-      light: '#34495e',
-      dark: '#1a252f',
+      main: '#2b2f34',
+      light: '#3a3f45',
+      dark: '#17191c',
     },
     secondary: {
       main: '#95a5a6',
@@ -14,11 +14,11 @@ const theme = createTheme({
       dark: '#7f8c8d',
     },
     background: {
-      default: '#ecf0f1',
+      default: '#2a2d31',
       paper: '#ffffff',
     },
     text: {
-      primary: '#2c3e50',
+      primary: '#24272b',
       secondary: '#7f8c8d',
     },
   },
@@ -41,8 +41,9 @@ const theme = createTheme({
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          backgroundColor: '#2c3e50',
-          color: '#ffffff',
+          backgroundColor: '#1e2124',
+          color: '#e6e6e6',
+          borderRight: '1px solid #2e3237',
         },
       },
     },

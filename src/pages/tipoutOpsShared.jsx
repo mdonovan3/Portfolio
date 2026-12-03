@@ -3,9 +3,9 @@ import { Box, Paper, Typography, Chip, Divider, Link } from "@mui/material";
 import { ArrowBack, CheckCircle, Construction, Schedule } from "@mui/icons-material";
 
 export const t = {
-  slate: "#2c3e50",
+  slate: "#2b2f34",
   grey: "#7f8c8d",
-  navy: "#2c3e50",
+  navy: "#2b2f34",
 };
 
 export const STAGE_STATUS = {

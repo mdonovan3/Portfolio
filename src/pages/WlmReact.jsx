@@ -200,7 +200,7 @@ function ModuleCard({ mod }) {
         }}
       >
         <Typography sx={{ fontSize: "1.25rem" }}>{mod.icon}</Typography>
-        <Typography variant="body1" fontWeight={600} sx={{ flex: 1, color: "#2c3e50" }}>
+        <Typography variant="body1" fontWeight={600} sx={{ flex: 1, color: "#2b2f34" }}>
           {mod.title}
         </Typography>
         <IconButton size="small">{open ? <ExpandLess /> : <ExpandMore />}</IconButton>
@@ -234,7 +234,7 @@ const WlmReact = () => {
       {/* Header */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 1, mb: 1 }}>
-          <Typography variant="h3" sx={{ color: "#2c3e50" }}>
+          <Typography variant="h3" sx={{ color: "#2b2f34" }}>
             Wine List Manager — React App
           </Typography>
           <Chip
@@ -271,7 +271,7 @@ const WlmReact = () => {
 
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: 3 }}>
           {["React", "Node.js", "Express", "PostgreSQL", "AWS RDS", "MUI", "React Query", "Multi-tenant", "JWT"].map((t) => (
-            <Chip key={t} label={t} size="small" sx={{ backgroundColor: "#2c3e50", color: "white", fontSize: "0.72rem" }} />
+            <Chip key={t} label={t} size="small" sx={{ backgroundColor: "#2b2f34", color: "white", fontSize: "0.72rem" }} />
           ))}
         </Box>
 
@@ -296,7 +296,7 @@ const WlmReact = () => {
             target="_blank"
             rel="noopener noreferrer"
             size="small"
-            sx={{ textTransform: "none", borderColor: "#2c3e50", color: "#2c3e50" }}
+            sx={{ textTransform: "none", borderColor: "#2b2f34", color: "#2b2f34" }}
           >
             GitHub
           </Button>
@@ -328,8 +328,8 @@ const WlmReact = () => {
       {/* Evolution / predecessor history */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-          <Web sx={{ color: "#2c3e50" }} />
-          <Typography variant="h5" sx={{ color: "#2c3e50" }}>
+          <Web sx={{ color: "#2b2f34" }} />
+          <Typography variant="h5" sx={{ color: "#2b2f34" }}>
             A Decade of Prior Work, Consolidated
           </Typography>
         </Box>
@@ -358,8 +358,8 @@ const WlmReact = () => {
               detail: "Nightly Aloha POS pipeline, R365 OData connector, payroll tip-sheet parser, purchase planners, variance reports. The data these scripts produce feeds the same PostgreSQL schema the React app reads from.",
             },
           ].map(({ era, detail }, i) => (
-            <Box key={i} sx={{ borderLeft: "3px solid #2c3e50", pl: 2 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: "#2c3e50", mb: 0.25 }}>
+            <Box key={i} sx={{ borderLeft: "3px solid #2b2f34", pl: 2 }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: "#2b2f34", mb: 0.25 }}>
                 {era}
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -408,7 +408,7 @@ const WlmReact = () => {
           <Box sx={{ display: "flex", justifyContent: "center" }}>
             <Box
               sx={{
-                backgroundColor: "#2c3e50",
+                backgroundColor: "#2b2f34",
                 color: "#fff",
                 borderRadius: 1,
                 px: 3,
@@ -431,8 +431,8 @@ const WlmReact = () => {
       {/* Modules */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-          <Storage sx={{ color: "#2c3e50" }} />
-          <Typography variant="h5" sx={{ color: "#2c3e50" }}>
+          <Storage sx={{ color: "#2b2f34" }} />
+          <Typography variant="h5" sx={{ color: "#2b2f34" }}>
             Modules
           </Typography>
         </Box>
@@ -447,8 +447,8 @@ const WlmReact = () => {
       {/* Tech stack */}
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-          <Person sx={{ color: "#2c3e50" }} />
-          <Typography variant="h5" sx={{ color: "#2c3e50" }}>
+          <Person sx={{ color: "#2b2f34" }} />
+          <Typography variant="h5" sx={{ color: "#2b2f34" }}>
             Tech Stack — What's Mine vs. AI-Assisted
           </Typography>
         </Box>
@@ -463,13 +463,13 @@ const WlmReact = () => {
                 {own.length > 0 && (
                   <Box>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 0.5 }}>
-                      <Person sx={{ fontSize: 13, color: "#2c3e50" }} />
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: "#2c3e50", fontSize: "0.68rem" }}>My own work</Typography>
+                      <Person sx={{ fontSize: 13, color: "#2b2f34" }} />
+                      <Typography variant="caption" sx={{ fontWeight: 600, color: "#2b2f34", fontSize: "0.68rem" }}>My own work</Typography>
                     </Box>
                     <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, pl: 2.5 }}>
                       {own.map((t) => (
                         <Chip key={t} label={t} size="small"
-                          sx={{ fontSize: "0.72rem", backgroundColor: "#2c3e50", color: "white" }} />
+                          sx={{ fontSize: "0.72rem", backgroundColor: "#2b2f34", color: "white" }} />
                       ))}
                     </Box>
                   </Box>

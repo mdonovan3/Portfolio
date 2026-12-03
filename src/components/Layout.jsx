@@ -60,7 +60,8 @@ const Layout = () => {
         position="fixed"
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
-          backgroundColor: '#2c3e50',
+          backgroundColor: '#17191c',
+          borderBottom: '1px solid #2e3237',
         }}
       >
         <Toolbar>
@@ -281,7 +282,7 @@ const Layout = () => {
         sx={{
           flexGrow: 1,
           p: 3,
-          backgroundColor: '#ecf0f1',
+          backgroundColor: '#2a2d31',
           minHeight: '100vh',
         }}
       >

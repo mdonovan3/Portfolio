@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { GitHub, SmartToy, Construction, Storage, Web } from "@mui/icons-material";
 
-const NAVY = "#2c3e50";
+const NAVY = "#2b2f34";
 const SLATE = "#34495e";
 
 // ── Solo repos (all own work) ─────────────────────────────────────────────────

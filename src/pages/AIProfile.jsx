@@ -17,9 +17,9 @@ export default function AIProfile() {
     <Container maxWidth="md">
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
-          <SmartToy sx={{ fontSize: 36, color: "#2c3e50" }} />
+          <SmartToy sx={{ fontSize: 36, color: "#2b2f34" }} />
           <Box>
-            <Typography variant="h4" sx={{ color: "#2c3e50", lineHeight: 1.1 }}>
+            <Typography variant="h4" sx={{ color: "#2b2f34", lineHeight: 1.1 }}>
               AI-Readable Profile
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -43,7 +43,7 @@ export default function AIProfile() {
             endIcon={<DataObject />}
             href="/profile.json"
             target="_blank"
-            sx={{ backgroundColor: "#2c3e50", "&:hover": { backgroundColor: "#34495e" } }}
+            sx={{ backgroundColor: "#2b2f34", "&:hover": { backgroundColor: "#34495e" } }}
           >
             profile.json — structured data
           </Button>
@@ -55,7 +55,7 @@ export default function AIProfile() {
           <code>&lt;link rel="alternate"&gt;</code> in the page head so bots can discover them without JavaScript.
         </Typography>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, bgcolor: "#f4f6f8", borderRadius: 1, px: 2, py: 1.25 }}>
-          <Typography variant="body2" sx={{ fontFamily: "monospace", flexGrow: 1, color: "#2c3e50" }}>
+          <Typography variant="body2" sx={{ fontFamily: "monospace", flexGrow: 1, color: "#2b2f34" }}>
             {PROFILE_URL}
           </Typography>
           <Tooltip title={copied ? "Copied!" : "Copy URL"}>
@@ -67,7 +67,7 @@ export default function AIProfile() {
       </Paper>
 
       <Paper elevation={2} sx={{ p: 4, mb: 3 }}>
-        <Typography variant="h5" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h5" gutterBottom sx={{ color: "#2b2f34" }}>
           What profile.json contains
         </Typography>
         <Box component="ul" sx={{ pl: 2.5, "& li": { mb: 0.75 } }}>
@@ -80,7 +80,7 @@ export default function AIProfile() {
       </Paper>
 
       <Paper elevation={2} sx={{ p: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ color: "#2c3e50" }}>
+        <Typography variant="h5" gutterBottom sx={{ color: "#2b2f34" }}>
           How to use with an AI assistant
         </Typography>
         <Typography variant="body2" sx={{ mb: 1.5 }}>
