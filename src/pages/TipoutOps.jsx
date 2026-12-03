@@ -155,10 +155,9 @@ const TipoutOps = () => {
             tipout-ops
           </Typography>
           <Chip
-            icon={<Construction sx={{ fontSize: "0.85rem !important" }} />}
-            label="Building"
+            label="Ingestion nightly in production · tip-out calc in progress"
             size="small"
-            sx={{ bgcolor: "#f59e0b", color: "white", fontWeight: 600 }}
+            sx={{ bgcolor: "#16a34a", color: "white", fontWeight: 600 }}
           />
         </Box>
         <Typography variant="body2" sx={{
@@ -245,8 +244,8 @@ const TipoutOps = () => {
             Redacts PII in a copy of each grind day-folder, zips it, uploads to S3 <code>landing/</code>
           </Typography>
           <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)", display: "block", mt: 1 }}>
-            Working, tested against real grind data. Not yet packaged as a Windows service —
-            deployment (PyInstaller + scheduled task) is the remaining gap.
+            Running on the first restaurant's POS machine, piggybacking on its existing nightly
+            Windows import job instead of a separate service. Second restaurant's package prepared.
           </Typography>
         </Paper>
         <DetailLink to="/projects/tipout-ops/poller" />
@@ -285,7 +284,7 @@ const TipoutOps = () => {
           </Box>
           <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)", display: "block", mt: 1.5 }}>
             Data as-ingested. dbt reads from here. Least-privilege roles (<code>ingest_loader</code>,
-            <code> ingest_dbt</code>) are scripted but not yet executed.
+            <code> ingest_dbt</code>) are created and used by the nightly run.
           </Typography>
         </Paper>
 
@@ -351,14 +350,15 @@ const TipoutOps = () => {
 
         <FlowArrow />
 
-        {/* CI/CD — not started */}
-        <LayerLabel label="Orchestration — GitHub Actions" color={t.python} status="wip" />
+        {/* CI/CD — running nightly */}
+        <LayerLabel label="Orchestration — GitHub Actions" color={t.python} status="done" />
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, mb: 1 }}>
           <NodeCard title="nightly workflow" subtitle="loader → dbt → archiver → verify on a schedule. Poller stays on-prem — GH runners can't reach the local Aloha file share." accent={t.python} />
         </Box>
         <Typography variant="caption" sx={{ color: t.grey, display: "block", mb: 1 }}>
-          Written, but not yet run in GitHub Actions itself — needs repo secrets and the scoped
-          DB roles it depends on.
+          Running nightly in GitHub Actions; every run has succeeded since Nov 1, 2026 (first
+          restaurant live, second staged for go-live). The same warehouse also holds the scheduled
+          Fintech invoice pull used by the wine platform.
         </Typography>
 
         <FlowArrow />
