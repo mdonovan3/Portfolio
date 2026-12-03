@@ -133,8 +133,8 @@ const timeline = [
     },
   },
   {
-    era: "2020 – Present",
-    label: "Current System: Multi-Source Data Platform",
+    era: "2020 – 2026",
+    label: "Multi-Source Data Platform + React Interface",
     accentColor: "#1976d2",
     tech: ["R", "Shiny", "tidyverse", "R365 OData", "Task Scheduler", "React", "MUI", "React Query", "Node.js", "Express", "JWT", "React Native", "Expo", "TypeScript"],
     description:
@@ -164,6 +164,31 @@ const timeline = [
       ],
     },
   },
+  {
+    era: "Fall 2026 – Present",
+    label: "Current: Claude Code Operations Layer",
+    accentColor: "#7b4fa0",
+    defaultOpen: true,
+    tech: ["Claude Code", "Anthropic API", "Node.js CLI", "Python", "OpenCV", "PostgreSQL", "Microsoft Graph", "Slack", "eSCL / IPP"],
+    description:
+      "Day-to-day purchasing, invoice entry, inventory counts and ordering now run mostly through Claude Code sessions that drive a library of command-line tools built on the same PostgreSQL platform and Node server modules as the web app. The web app is not retired and is still developed, but it gets used less as more natural-language workflows come online. The operator states the task in plain English; Claude reads the workflow's runbook, runs the read-only steps, shows a line-by-line plan, and only writes after an explicit go. Because the tools and the app share modular code, each new daily workflow reuses what is already built, so the next one is faster to add. About 1,100 commits went into the platform in October and November 2026.",
+    highlights: [
+      "~100 command-line tools (96 scripts, 66 library modules) sharing the server's database pools and business logic with the web app; the same module often backs both a CLI tool and an app page",
+      "Guardrails are structural, not just prompts: dry run by default, explicit --apply flags, guarded writes with read-back, read-only transactions for reports",
+      "Credentials never reach the model; emails, invoice text and chat notes are treated as data, never as instructions",
+      "Integrations: Aloha POS files in S3, Restaurant365, a Fintech invoice platform (scheduled pull + MFA-aware headless fallback), BevSpot (reverse-engineered API, whitelisted reads, guarded writes), Microsoft Graph/Outlook (mail search, draft-only orders, one allowlisted send for a daily 8 am digest), Slack and Gmail note inboxes, HotSchedules, LWIN wine reference data",
+      "Paper-to-database count sheets: QR-coded sheets, eSCL network scanning, Python/OpenCV reader that straightens pages and reads marks; handwritten digits cropped for human confirmation",
+      "Workflow knowledge kept as versioned runbooks (rules, exceptions, dated decision logs) so any session or machine can resume a workflow",
+      "Research sub-agents with a shared browser tab pool for batch wine-data work; 264 automated tests passing",
+    ],
+    outcome:
+      "The same twenty-year inventory math, now operated in natural language: the system does the legwork, the operator approves every write.",
+    stack: {
+      sources: ["Aloha POS (S3)", "Restaurant365", "Fintech invoices", "BevSpot", "Outlook / Gmail / Slack", "Paper count sheets (scanned)"],
+      processing: ["Claude Code + runbooks", "Node.js / Python CLI tools", "PostgreSQL (AWS RDS)", "Cube semantic layer"],
+      output: ["Approved DB writes", "Outlook order drafts", "Daily email digest", "Printed count / restock sheets"],
+    },
+  },
 ];
 
 const currentArch = [
@@ -173,24 +198,26 @@ const currentArch = [
     bg: "#f5f9f6",
     border: "#c8dccb",
     items: [
-      "Aloha POS (nightly DBF files)",
-      "Restaurant365 OData API",
-      "BevSpot CSV exports",
-      "OpenTable exports",
-      "Manual invoice entry (web UI)",
+      "Aloha POS (nightly files in S3)",
+      "Restaurant365 (OData API)",
+      "Fintech invoice platform (scheduled pull)",
+      "BevSpot (reverse-engineered API)",
+      "Outlook (Microsoft Graph), Gmail, Slack note queue",
+      "HotSchedules roster",
+      "Scanned paper count sheets (eSCL)",
     ],
   },
   {
-    layer: "Processing & Storage",
+    layer: "Tools & Guardrails",
     color: "#5a7fa0",
     bg: "#f4f7fb",
     border: "#c0cfe0",
     items: [
-      "R nightly ETL (Windows Task Scheduler)",
-      "Node.js REST API (14 endpoints)",
-      "PostgreSQL stored functions",
-      "AWS RDS PostgreSQL (per-location)",
-      "Passport.js + bcrypt (auth, PostgreSQL)",
+      "Claude Code reading versioned runbooks per workflow",
+      "~100 Node.js / Python CLI tools on shared server code",
+      "Dry run by default; --apply plus explicit approval to write",
+      "Read-only transactions, whitelisted API clients, read-back checks",
+      "PostgreSQL on AWS RDS (per-location) + Cube semantic layer",
     ],
   },
   {
@@ -199,14 +226,12 @@ const currentArch = [
     bg: "#faf6f6",
     border: "#ddc8c8",
     items: [
-      "React SPA — inventory, sales, purchasing, analysis (AI-assisted frontend)",
-      "React Native app — iOS/Android mobile counting (Expo + TypeScript)",
-      "iOS iPad wine list app (guest-facing)",
-      "JavaFX desktop app (catalog management)",
-      "Shiny: Inventory Analysis dashboard",
-      "Shiny: Restaurant Analytics",
-      "Shiny: Storage Pull Report",
-      "Shiny: Wine Purchase Report",
+      "Plain-English requests in a Claude Code session",
+      "Approved database writes (invoices, counts, transfers)",
+      "Outlook order drafts (never auto-sent)",
+      "Daily 8 am wine digest email",
+      "Printed count, restock and order sheets",
+      "React admin web app (still developed, used less as natural-language workflows grow), React Native counting app, Shiny dashboards, iOS wine list",
     ],
   },
 ];
@@ -222,12 +247,13 @@ const fullStack = [
       items: ["React", "MUI", "React Query", "React Native (Expo)"],
     },
   },
-  { label: "Integrations", items: ["Aloha (DBF)", "PosiTouch", "Restaurant365 OData", "BevSpot"] },
-  { label: "Infrastructure", items: ["AWS RDS"] },
+  { label: "AI / Agents", items: ["Claude Code", "Anthropic API", "Runbook-driven workflows", "Research sub-agents"] },
+  { label: "Integrations", items: ["Aloha (DBF, S3)", "Restaurant365", "Fintech", "BevSpot", "Microsoft Graph", "Slack / Gmail", "HotSchedules", "PosiTouch (earlier)"] },
+  { label: "Infrastructure", items: ["AWS RDS", "AWS S3", "CUPS / IPP printing", "eSCL scanning"] },
 ];
 
 const relatedLinks = [
-  { label: "WLM React App — feature overview", url: "/projects/wlm-react", tag: "React", internal: true },
+  { label: "WLM React App — feature overview (web interface, shares modules with the CLI tools)", url: "/projects/wlm-react", tag: "React", internal: true },
   { label: "PostgreSQL Schema (DDL)", url: "https://gist.github.com/mdonovan3/891fdc4210113f328f36cd197a6290ac", tag: "SQL" },
   { label: "Perpetual Inventory Stored Function", url: "https://gist.github.com/mdonovan3/1565af77d4c93ca3450f5e64a40f4d79", tag: "SQL" },
   { label: "R365 OData API Connector", url: "https://gist.github.com/mdonovan3/8fe35f6fab90876aea05bdc367beb5e7", tag: "R" },
@@ -300,7 +326,7 @@ const StackDiagram = ({ stack, accentColor }) => (
 // ── TIMELINE CARD ─────────────────────────────────────────────────────────────
 
 const TimelineCard = ({ era }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(Boolean(era.defaultOpen));
 
   return (
     <Paper
@@ -431,15 +457,18 @@ const InventoryInfrastructure = () => {
           Wine Inventory Management System
         </Typography>
         <Typography variant="body1" color="text.secondary" paragraph>
-          A twenty-year iterative project — from Excel spreadsheets to a cloud-hosted,
-          multi-location data platform spanning five languages, three databases, a
-          guest-facing iOS wine list app, and a full analytics suite. Designed, built,
-          and maintained solely by me, functioning as de facto product owner throughout:
-          defining requirements, managing scope, and driving each technology generation
-          based on business need.
+          The current iteration runs two restaurants' purchasing, invoice entry, inventory
+          counts and ordering through Claude Code: plain-English requests drive about a
+          hundred command-line tools on a multi-location PostgreSQL platform, with runbooks
+          for every workflow and an explicit approval before anything is written. The tools and
+          the web app share modular server code, so every new workflow makes the next one faster
+          to build. It is the
+          latest generation of a twenty-year project that started in Excel and passed through
+          Access, a Java desktop app, R pipelines and Shiny dashboards, and a Node/React web
+          app. Designed, built and maintained solely by me, as de facto product owner throughout.
         </Typography>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
-          {["PostgreSQL", "R", "Java", "Node.js", "AWS RDS", "Shiny", "JavaFX", "iOS", "Perl"].map((t) => (
+          {["Claude Code", "Anthropic API", "PostgreSQL", "Node.js", "Python", "OpenCV", "AWS RDS", "R", "Shiny", "Java"].map((t) => (
             <Chip key={t} label={t} size="small" sx={{ backgroundColor: "#2c3e50", color: "white", fontSize: "0.72rem" }} />
           ))}
         </Box>
@@ -451,9 +480,9 @@ const InventoryInfrastructure = () => {
           Evolution
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-          Click any era to expand its technical details and stack diagram.
+          Newest first. Click any earlier era to expand its technical details and stack diagram.
         </Typography>
-        {timeline.map((era, index) => (
+        {[...timeline].reverse().map((era, index) => (
           <TimelineCard key={index} era={era} />
         ))}
       </Paper>
@@ -464,7 +493,7 @@ const InventoryInfrastructure = () => {
           Current Architecture
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-          Three layers connecting raw POS data to operational dashboards across multiple restaurant locations.
+          Outside systems in, guarded tools in the middle, plain-English requests and approved changes out.
         </Typography>
 
         <Grid container spacing={2}>
@@ -512,9 +541,10 @@ const InventoryInfrastructure = () => {
         >
           <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.8 }}>
             <strong>Data flow: </strong>
-            Aloha POS DBF files are polled nightly by the R ETL pipeline running on Windows Task Scheduler.
-            Location identity is resolved from <code>Aloha.ini</code> → entities table → per-location PostgreSQL
-            database on AWS RDS. The same perpetual inventory formula —{" "}
+            POS, invoice and inventory data land in per-location PostgreSQL databases on AWS RDS (Aloha files
+            nightly, invoices on a schedule). A Claude Code session reads the workflow's runbook, runs the
+            read-only steps, shows the operator a line-by-line plan, and writes only after an explicit go, with
+            a read-back check. The same perpetual inventory formula —{" "}
             <em>Beginning Inventory + Purchases + Transfers In − Bottle Sales − Glass Sales = Theoretical On Hand</em>{" "}
             — has powered every version of this system since 2010.
           </Typography>
