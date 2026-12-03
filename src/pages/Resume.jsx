@@ -87,7 +87,7 @@ const contEdPrograms = [
 const skillGroups = [
   {
     label: "Languages",
-    items: ["R", "SQL", { label: "Python", note: "scripting & automation, not yet production" }, "Java", "JavaScript / TypeScript / Node.js"],
+    items: ["R", "SQL", { label: "Python", note: "production pipelines and tools, AI-assisted" }, "Java", "JavaScript / TypeScript / Node.js"],
   },
   {
     label: "Databases",
@@ -95,7 +95,7 @@ const skillGroups = [
   },
   {
     label: "Frameworks & Tools",
-    items: ["dbt", "R Shiny", "JavaFX", "Express.js", "tidyverse", "dplyr", "renv", "Quarto"],
+    items: ["dbt", "dlt", "Cube.js", "R Shiny", "Express.js", "OpenCV", "tidyverse", "dplyr", "renv", "Quarto", "JavaFX"],
   },
   {
     label: "Data & ETL",
@@ -111,6 +111,14 @@ const skillGroups = [
       "OData API integration",
       "Real-world data wrangling: binary formats, APIs, Excel, text files, web scraping, PDF — normalization, identity resolution, gap handling",
     ],
+  },
+  {
+    label: "AI / Agentic workflows",
+    items: ["Claude Code as operations interface", "Anthropic API", "Runbook-driven workflows (rules, exceptions, decision logs)", "Dry-run-first tools with approval gates", "Research sub-agents"],
+  },
+  {
+    label: "Integrations",
+    items: ["Fintech (invoices)", "Aloha POS", "Restaurant365", "BevSpot", "Microsoft Graph / Outlook", "HotSchedules", "Slack / Gmail"],
   },
   {
     label: "Infrastructure",
@@ -347,7 +355,8 @@ const Resume = () => {
 
         <Typography variant="body1" paragraph sx={{ mt: 2 }}>
           Dual role combining wine program management with full-stack data systems
-          development across multiple restaurant locations. Functioned as de facto
+          development across multiple restaurant locations; today the data side is the
+          main focus, with daily operations run through Claude Code workflows. Functioned as de facto
           product owner of the data platform throughout — defining requirements,
           managing scope, and driving architecture decisions independently across
           15+ years and five technology generations.
@@ -355,10 +364,13 @@ const Resume = () => {
 
         <Box component="ul" sx={{ pl: 2.5, mt: 0, mb: 2 }}>
           {[
-            "Designed and built a complete wine inventory management platform from scratch — normalized PostgreSQL schema on AWS RDS, Java desktop application, 14-endpoint Node.js/Express REST API, and a React SPA consolidating inventory, sales, purchasing, and analytics into one interface. Oversaw rollout of a custom iOS wine list app integrated with the same database, increasing both overall wine sales and category breadth.",
-            "Built and maintain multiple R Shiny dashboards for operational reporting: period-over-period inventory analysis with count variance detection, restaurant analytics combining Aloha POS, OpenTable, and R365 financial data, wine purchase reporting, and storage pull recommendations.",
-            "Developing an analytics engineering pipeline (in progress) — Python ingestion scripts (Aloha POS DBF, R365 OData), dbt for typed/tested transformations (staging views, materialized mart tables, lineage), and a Node.js API serving KPIs and COGS metrics; deploying to AWS EC2 with an S3 data lake via Terraform (early-stage IaC, learning project).",
-            "Extensive real-world data wrangling across varied source formats — binary DBF files, paginated OData APIs, fintech CSVs, Excel, fixed-width text files, web scraping, and PDF extraction — including identity resolution, encoding normalization, gap handling, and idempotent pipeline design.",
+            "Current platform iteration: day-to-day purchasing, invoice entry, inventory counts and ordering for both restaurants run through Claude Code driving ~100 command-line tools. The tools share parameterized server modules with the React web app (22 modules back both a CLI command and an API route, with safe defaults), so each new workflow reuses existing code. Every write is a dry run first, needs explicit approval, and is read back; credentials never reach the model, and outside text (emails, invoices, chat notes) is treated as data. Workflow knowledge lives in versioned runbooks (rules, exceptions, dated decision logs).",
+            "Fintech invoice integration, the backbone of weekly purchasing: scheduled pull into a raw warehouse table (idempotent upserts) with an MFA-aware headless fallback; invoice lines classified, matched to products through learned product maps and per-distributor rules, staged, and entered on approval; a weekly check reconciles Fintech vs paper scans vs entered invoices vs on-hand stock, and liquor/beer lines flow on to BevSpot.",
+            "Aloha POS data warehouse (dlt + dbt), nightly in production since Nov 2026: began as a tip-out automation idea, now lands all 79 Aloha tables in PostgreSQL. On-prem PII-redacting poller to S3, dlt loader with SCD2 merges, 87 dbt staging/intermediate models with relationship tests, S3 archiver, per-store/day verification, GitHub Actions schedule. Feeds wine and liquor variance, the analytics assistant and Fintech invoice data.",
+            "Integrations: Aloha POS (S3), Restaurant365 (OData connector; weekly valuation chained across BevSpot and R365), BevSpot (reverse-engineered API, whitelisted reads, guarded writes), Microsoft Graph/Outlook (mail search, draft-only orders, one allowlisted send for a daily 8 am digest), HotSchedules (reverse-engineered web API: roster, dry-run-first staff messaging), Slack and Gmail note inboxes, LWIN wine reference data, Cube semantic layer, Anthropic API, CUPS/IPP printing and eSCL scanning.",
+            "Paper-to-database count sheets: generated QR-coded sheets, network scanning over eSCL, and a Python/OpenCV reader that straightens pages and reads check marks; handwritten digits shown as crops for human confirmation; 264 automated tests across the tools, including synthetic scans.",
+            "Analytics: Cube.js semantic layer (23 cubes, every metric reconciled to source SQL; reconciliation caught a join defect dropping ~85% of rows and an API truncation overstating inflation-adjusted figures by up to ~18%), R Shiny dashboards in production, and an in-app natural-language assistant over the semantic layer.",
+            "Earlier generations of the same platform, briefly: Excel and Access, a Java desktop inventory app, an EJS/Express web app, a 14-endpoint Node.js API with a React admin app and React Native counting app (still developed, used less as natural-language workflows come online), and an iOS guest wine list. The perpetual-inventory math has been the same since 2010.",
           ].map((item, i) => (
             <Box component="li" key={i} sx={{ mb: 1.5 }}>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.8 }}>
@@ -369,7 +381,7 @@ const Resume = () => {
         </Box>
 
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 2 }}>
-          {["PostgreSQL", "R", "Python", "dbt", "Shiny", "Java", "Node.js", "React", "React Native", "AWS RDS", "AWS EC2", "AWS S3", "Terraform", "Aloha POS", "R365 OData", "Parquet"].map((t) => (
+          {["Claude Code", "Anthropic API", "PostgreSQL", "Python", "dlt", "dbt", "Node.js", "Cube.js", "OpenCV", "R", "Shiny", "React", "AWS RDS", "AWS S3", "GitHub Actions", "Fintech", "Aloha POS", "R365", "Microsoft Graph"].map((t) => (
             <Chip
               key={t}
               label={t}

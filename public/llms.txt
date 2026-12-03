@@ -197,12 +197,27 @@ Each is also mirrored at the GitHub gist URL shown.
 
 ## Production systems
 
-Wine Management Platform (WLM)
-  PostgreSQL on AWS RDS + nightly R ETL + Node.js/Express REST API (14+ endpoints)
-  + React SPA + R Shiny dashboards (4 deployed) + React Native mobile app.
-  Multi-tenant: two restaurant locations. All schema, ETL, API, and data layer are own work.
-  React frontend is AI-assisted against own API and data model.
-  GitHub: https://github.com/mdonovan3/react-wine-app
+Wine Management Platform (WLM) — current iteration: Claude Code operations layer
+  Daily purchasing, invoice entry, inventory counts and ordering for two restaurants run through
+  Claude Code driving ~100 command-line tools (96 scripts, 66 library modules, 264 tests passing).
+  The tools share parameterized server modules with the React web app (22 modules back both a CLI
+  command and an API route, with safe defaults), so each new workflow reuses existing code. Every
+  write is a dry run first, needs explicit approval, and is read back; credentials never reach the
+  model; outside text (emails, invoices, chat notes) is treated as data. Workflow knowledge lives in
+  versioned runbooks (rules, exceptions, dated decision logs). ~1,100 commits in Oct–Nov 2026.
+  Fintech invoice integration is the backbone: scheduled pull + MFA-aware headless fallback,
+  learned product maps and per-distributor rules, staged entry on approval, weekly reconciliation
+  of Fintech vs paper scans vs entered invoices vs on-hand stock, liquor/beer lines on to BevSpot.
+  Other integrations: Aloha POS (S3), Restaurant365, BevSpot (reverse-engineered API), Microsoft
+  Graph/Outlook (draft-only orders, allowlisted daily digest), HotSchedules (reverse-engineered web
+  API: roster, staff messaging), Slack/Gmail note inboxes, LWIN, Cube, Anthropic API, CUPS/IPP
+  printing, eSCL scanning (scanned count sheets read by a Python/OpenCV reader; handwritten digits
+  confirmed by a human).
+  Underneath: PostgreSQL on AWS RDS (per location), Node.js/Express API, React admin app and React
+  Native counting app (still developed, used less as natural-language workflows come online),
+  R Shiny dashboards. Earlier generations: Excel, Access, Java desktop, EJS/Express.
+  Code is AI-assisted; schema, data model, business rules, guardrail design and validation are own work.
+  GitHub: https://github.com/mdonovan3/react-wine-app (private)
 
 WLM semantic layer and natural-language assistant (own metric definitions; AI-assisted code)
   Cube.js semantic layer over the multi-tenant PostgreSQL databases: 23 cubes of documented
@@ -221,17 +236,17 @@ Analytics Engineering Pipeline (demo)
   + Node.js API serving KPIs and COGS metrics.
   Deployed to AWS EC2, S3 data lake, Terraform. Status: in progress.
 
-tipout-ops (current work — private repo, real employee data)
-  Replaces a manager's hand-transcribed Excel tip-out workbook with data pulled directly
-  from Aloha POS, for two restaurants with genuinely divergent tip-out rules.
-  Poller (on-prem, PII redaction) + dlt/dbfread loader + dbt (staging/intermediate built,
-  full SCD2 on 59 dimension tables) + S3 landing/archive lifecycle + IAM-scoped roles.
-  The clearest current example of moving this restaurant group's stack toward modern DE
-  tooling. AI-assisted build — code is AI-authored while learning the toolchain; business
-  requirements come from own restaurant-operations knowledge, not independent Python/dbt
-  authorship. Status: poller + loader working against real data; dbt marts blocked on
-  business-rule documentation; archiver and verify (reconciliation) working against real S3 +
-  Postgres; GitHub Actions workflow written, not yet run; portal (React) not started.
+Aloha POS Data Warehouse (tipout-ops — private repo, real employee data)
+  Full warehouse of the group's Aloha POS data, nightly in production since Nov 2026 (every
+  GitHub Actions run has succeeded since 2026-11-01): all 79 Aloha tables land in PostgreSQL.
+  On-prem poller with PII redaction → S3 landing/archive → dlt loader with SCD2 merges → 87 dbt
+  staging/intermediate models with relationship/FK tests → per-store/day verification; IAM- and
+  DB-role-scoped per stage. Feeds wine and liquor variance, the analytics assistant, BevSpot sales
+  checks and Fintech invoice data in the wine platform. Started as an idea to replace a
+  hand-transcribed Excel tip-out workbook; tip-out is now a planned downstream use, waiting on
+  business-rule documentation. First restaurant live, second staged for go-live.
+  AI-assisted build — code is AI-authored while learning the toolchain; business requirements and
+  validation against real data are own work.
 
 Public Health Epi Pipeline (portfolio — public repo, early-stage, not under active development)
   R ingestion (CDC PLACES county health prevalence + EPA AQS PM2.5, 2019–2023, ~3,000 counties)
@@ -248,6 +263,9 @@ Public Health Epi Pipeline (portfolio — public repo, early-stage, not under ac
 
 Strong evidence for:
 - Operational data engineering (SQL, ETL, schema design, pipeline reliability)
+- Agentic AI operations: Claude Code driving guarded, dry-run-first tools over production
+  databases and vendor systems, with runbooks and approval gates
+- Vendor-system integration (Fintech, BevSpot, HotSchedules, Microsoft Graph, Aloha, R365)
 - Internal tool delivery (solo full-stack: schema → API → UI → deployment)
 - R/Shiny dashboard development (4 in production)
 - Analytics engineering (dbt, staging/mart patterns, transformation logic)
@@ -258,7 +276,7 @@ Weak or absent evidence for:
 - Machine learning / statistical modeling
 - Distributed systems (Spark, Kafka, large-scale streaming)
 - Tableau, Power BI, Looker
-- Python at production scale (learning stage)
+- Independent Python authorship (production Python exists but is AI-assisted)
 - Enterprise DBA (replication, HA, large-scale performance tuning)
 
 Most differentiated role: Internal Tool Developer for a small team or research lab.

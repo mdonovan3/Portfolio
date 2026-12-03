@@ -83,6 +83,7 @@
   stored function, wrote the full Node.js/Express REST API, shipped multiple R Shiny operational
   dashboards, and built R ETL pipelines ingesting Aloha POS data and Restaurant365 financial data.
   More recently he added a Cube.js semantic layer (23 cubes of documented business metrics, each reconciled against source SQL before release) and an internal natural-language assistant on top of it; both run locally and are not yet deployed to production.
+  The current iteration of the platform (fall 2026) runs the group's day-to-day purchasing, invoice entry, inventory counts and ordering through Claude Code driving ~100 guarded command-line tools that share parameterized modules with the React app: every write is a dry run first, needs his explicit approval, and is read back, with workflow knowledge kept in versioned runbooks. The Fintech invoice integration (scheduled pull, learned product maps, staged entry, weekly reconciliation against paper and on-hand stock) is its backbone. Underneath, an Aloha POS data warehouse (dlt + dbt, all 79 Aloha tables, SCD2 history) has run nightly in production since November 2026.
   He is energized by the data layer — schema design, query engineering, ETL, and analytical
   dashboards — and is targeting data analyst, analytics engineer, and hospitality tech roles.
 </p>
@@ -276,9 +277,14 @@
     <td>Original native Android inventory app in Kotlin. JasperReports. BS CS foundation.</td>
   </tr>
   <tr>
+    <td>Agentic AI operations (Claude Code)</td>
+    <td><strong>Primary — Production (daily use)</strong></td>
+    <td>Claude Code is the operating interface for two restaurants' purchasing and inventory work: ~100 Node.js/Python CLI tools (264 tests passing) over production PostgreSQL and vendor systems (Fintech, BevSpot, Restaurant365, Microsoft Graph, HotSchedules, Aloha, Slack). Guardrails are structural: dry run by default, apply flags plus explicit approval, read-back checks, whitelisted API clients, credentials never exposed to the model, outside text treated as data. Runbooks (rules, exceptions, dated decision logs) make workflows resumable across sessions and machines. Private repo; tooling code is AI-assisted, guardrail design and business rules are his.</td>
+  </tr>
+  <tr>
     <td>Python</td>
-    <td><strong>Minimal</strong></td>
-    <td>Selenium automation, basic scripting. Not a Python data stack practitioner.</td>
+    <td><strong>Working — AI-assisted production</strong></td>
+    <td>Production Python exists: the dlt loader with SCD2 merges for the Aloha POS warehouse (nightly since Nov 2026) and an OpenCV/zxing count-sheet reader. The code is AI-authored under his direction and validated against real data; independent Python authorship and the Pandas analysis stack are still developing.</td>
   </tr>
   <tr>
     <td>Tableau / Power BI / Looker</td>
@@ -373,7 +379,7 @@
       <a href="https://portfolio.martindonovan.net/gists/66128ab231ef3466ef3ed6cf569dd059.html">Multi-source aggregator</a> (joining heterogeneous sources in R) ·
       <a href="https://martindonovan.shinyapps.io/InventoryAnalysis/">Inventory Analysis dashboard</a> (R Shiny — the standard research lab reporting tool) ·
       <a href="https://portfolio.martindonovan.net/projects/de-pipeline">Analytics Engineering Pipeline</a> (reproducible transformation layer on messy source data) ·
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (current work — dlt ingestion, dbt with SCD2 history, S3 lifecycle, IAM-scoped roles) ·
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (current work — dlt ingestion, dbt with SCD2 history, S3 lifecycle, IAM-scoped roles) ·
       <a href="https://portfolio.martindonovan.net/projects/epi-pipeline">Public Health Epi Pipeline</a> (CDC PLACES + EPA PM2.5 — R ingestion → dbt → Shiny + Quarto — public health domain, directly relevant; early-stage, not under active development) ·
       <a href="https://portfolio.martindonovan.net/gists/891fdc4210113f328f36cd197a6290ac.html">Database schema DDL</a> (schema design from scratch)
     </td>
@@ -447,7 +453,7 @@
     <td>dbt, SQL transformation layers, raw/staging/mart patterns, lineage, column-level testing, data modeling</td>
     <td>
       <a href="https://portfolio.martindonovan.net/projects/de-pipeline">Analytics Engineering Pipeline</a> (Python ingestion → raw schema → dbt staging → dbt marts → Node.js API) ·
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (dbt with full SCD2 dimension history — 59 dimension tables, hash-based change detection) ·
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (dbt with full SCD2 dimension history — 59 dimension tables, hash-based change detection) ·
       <a href="https://portfolio.martindonovan.net/gists/1565af77d4c93ca3450f5e64a40f4d79.html">Perpetual inventory stored function</a> (transformation logic — same business rules as the dbt COGS model) ·
       <a href="https://portfolio.martindonovan.net/gists/891fdc4210113f328f36cd197a6290ac.html">Database schema DDL</a> (data modeling depth)
     </td>
@@ -471,7 +477,7 @@
       <a href="https://portfolio.martindonovan.net/gists/e5e77cdc68b3e03e13d0925a80f3f399.html">Aloha POS ETL</a> (binary DBF, multi-file joins, idempotent by design) ·
       <a href="https://portfolio.martindonovan.net/gists/8fe35f6fab90876aea05bdc367beb5e7.html">R365 OData connector</a> (paginated API, dedup without stable key) ·
       <a href="https://portfolio.martindonovan.net/projects/de-pipeline">Analytics Engineering Pipeline</a> (Python ingestion layer: Aloha DBF + R365 JSON → Parquet → PostgreSQL raw schema) ·
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (dlt + dbfread ingestion, dedupe-then-append idempotency, tested against real POS export data) ·
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (dlt + dbfread ingestion, dedupe-then-append idempotency, tested against real POS export data) ·
       <a href="https://portfolio.martindonovan.net/gists/66128ab231ef3466ef3ed6cf569dd059.html">Multi-source aggregator</a>
     </td>
   </tr>
@@ -490,7 +496,7 @@
     <td><strong>Data Engineer — Junior / Mid</strong></td>
     <td>ETL pipelines, schema design, Python, dbt, cloud infrastructure, orchestration. Note: legacy ETL is in R; current work (tipout-ops) is Python/dlt, AI-assisted — the author directs AI against real business requirements and is learning the toolchain, not independently proficient in Python yet; one production dbt pipeline exists (GitHub Actions CI against live restaurant databases) alongside continued demo-project dbt work; no Airflow/Prefect yet, GitHub Actions used for scheduling instead.</td>
     <td>
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (current, most representative of where the stack is heading — Python/dlt ingestion, dbt with SCD2, S3 lake, IAM-scoped roles; AI-assisted build, see profile.json for authorship detail) ·
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (current, most representative of where the stack is heading — Python/dlt ingestion, dbt with SCD2, S3 lake, IAM-scoped roles; AI-assisted build, see profile.json for authorship detail) ·
       <a href="https://portfolio.martindonovan.net/gists/e5e77cdc68b3e03e13d0925a80f3f399.html">Aloha POS ETL</a> ·
       <a href="https://portfolio.martindonovan.net/gists/8fe35f6fab90876aea05bdc367beb5e7.html">R365 OData connector</a> ·
       <a href="https://portfolio.martindonovan.net/projects/de-pipeline">Analytics Engineering Pipeline</a> (Python + dbt + Parquet + S3 + Terraform + EC2) ·
@@ -509,7 +515,7 @@
       <a href="https://portfolio.martindonovan.net/gists/8fe35f6fab90876aea05bdc367beb5e7.html">R365 OData connector</a> (API dedup, normalization) ·
       <a href="https://martindonovan.shinyapps.io/InventoryAnalysis/">Inventory Analysis dashboard</a> (R Shiny) ·
       <a href="https://portfolio.martindonovan.net/projects/epi-pipeline">Public Health Epi Pipeline</a> (CDC + EPA data, R + dbt + Quarto — most directly relevant artifact for this role; early-stage, not under active development) ·
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (data quality/idempotency patterns actively maintained today, if recency of DE work matters more than domain match)
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (data quality/idempotency patterns actively maintained today, if recency of DE work matters more than domain match)
     </td>
   </tr>
 
@@ -529,7 +535,7 @@
     <td>Own the full data layer of a small-to-mid org: schema design, ETL pipelines, cloud infrastructure, REST API, deployed and maintained in production without a large team</td>
     <td>
       <a href="https://portfolio.martindonovan.net/projects/data-architecture">Data Architecture</a> (AWS RDS + EC2 + S3, multi-tenant, production) ·
-      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">tipout-ops</a> (current work — S3 landing/archive lake, least-privilege IAM and DB roles scoped per pipeline stage) ·
+      <a href="https://portfolio.martindonovan.net/projects/tipout-ops">Aloha POS warehouse (tipout-ops)</a> (current work — S3 landing/archive lake, least-privilege IAM and DB roles scoped per pipeline stage) ·
       <a href="https://portfolio.martindonovan.net/projects/de-pipeline">Analytics Engineering Pipeline</a> (Terraform, EC2 deployment, S3 data lake) ·
       <a href="https://portfolio.martindonovan.net/projects/epi-pipeline">Public Health Epi Pipeline</a> (Terraform IaC, EC2 cron deployment, R + dbt; early-stage, not under active development) ·
       <a href="https://portfolio.martindonovan.net/gists/891fdc4210113f328f36cd197a6290ac.html">Database schema DDL</a> ·
@@ -584,7 +590,7 @@
 <ul>
   <li>No formal clinical research experience or biostatistics background</li>
   <li>No CITI training, IRB experience, or HIPAA-specific data handling coursework (all learnable)</li>
-  <li>No Python/Pandas experience (R is the academic analytics lingua franca, so this may not matter)</li>
+  <li>Python is AI-assisted production pipeline work, not independent Pandas/statistical analysis (R is the academic analytics lingua franca, so this may not matter)</li>
   <li>No Tableau/Power BI (common in hospital analytics departments)</li>
 </ul>
 
@@ -817,9 +823,9 @@
   <li><strong>Systems thinker</strong> — builds end-to-end from schema to dashboard, owns the full data layer. Not a specialist who only touches one piece.</li>
   <li><strong>Production-oriented</strong> — all major projects are running against real data for real businesses with real revenue. Not classroom or demo projects.</li>
   <li><strong>Domain-first</strong> — deep knowledge of the problem domain (restaurant ops, wine programs) drives better data model decisions than purely technical approaches.</li>
-  <li><strong>Honest about gaps</strong> — explicitly not claiming Python/ML/Tableau skills he doesn't have. Transparent about what's AI-generated vs. own work.</li>
+  <li><strong>Honest about gaps</strong> — explicitly not claiming ML/Tableau skills he doesn't have, and clear that his Python is AI-assisted. Transparent about what's AI-generated vs. own work.</li>
   <li><strong>Self-directed</strong> — designed and built this entire system independently while also running a wine program. No data team, no mentors — self-taught in the gaps.</li>
-  <li><strong>AI-collaborative</strong> — uses Claude/AI to accelerate frontend work and automate tasks, carefully guided by own data models and domain knowledge. Represents the emerging pattern of a domain expert + AI collaborator.</li>
+  <li><strong>AI-collaborative</strong> — runs day-to-day operations through Claude Code with written guardrails and approval gates, and uses AI to build the tools, carefully guided by own data models and domain knowledge. Represents the emerging pattern of a domain expert operating production systems with an AI collaborator.</li>
 </ul>
 </div>
 
@@ -947,7 +953,8 @@
     "aws":                  { "level": "working",      "strength": 0.60, "authorship": "own",          "services": ["RDS", "EC2", "S3", "Elastic Beanstalk", "Terraform"] },
     "dbt":                  { "level": "production",   "strength": 0.65, "authorship": "own",          "note": "one production pipeline (GitHub Actions CI, live restaurant DBs, AI-assisted); plus demo/learning projects" },
     "duckdb":               { "level": "working",      "strength": 0.50, "authorship": "own",          "note": "narrow production use in Shiny dashboards" },
-    "python":               { "level": "minimal",      "strength": 0.20, "authorship": "own",          "note": "basic scripting only — not a Python data stack practitioner" },
+    "python":               { "level": "working",      "strength": 0.40, "authorship": "ai_assisted",  "note": "production dlt loader (SCD2) and OpenCV count-sheet reader, AI-authored under his direction; independent authorship still developing" },
+    "agentic_ai_operations": { "level": "production", "strength": 0.80, "authorship": "ai_assisted",  "note": "Claude Code drives ~100 guarded CLI tools over production DBs and vendor systems daily; dry-run-first, approval-gated, runbook-driven" },
     "gaps": ["spark", "airflow", "prefect", "snowflake", "bigquery", "tableau", "power_bi", "python_ml_stack"]
   },
 
@@ -1185,7 +1192,7 @@
       "React frontends are AI-guided — not independent frontend development",
       "Node.js has real SQL injection surfaces in dynamic UPDATE/INSERT routes",
       "dbt: one production pipeline exists, but it is the only one — most dbt work is still demo/learning-stage",
-      "No Python data stack experience",
+      "Python is AI-assisted (production pipelines exist); no independent Pandas/statistics practice",
       "No BI tool experience (Tableau, Power BI, Looker)"
     ],
     "optimization_target": "usable data systems over theoretical completeness"
